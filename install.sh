@@ -31,7 +31,7 @@ readonly SCRIPT_VERSION="2.1.0"
 readonly SCRIPT_NAME="${0##*/}"
 readonly UI_WIDTH=56
 
-readonly USER_AGENT="${MC_INSTALLER_USER_AGENT:-minecraft-server-installer/${SCRIPT_VERSION} (+https://github.com/)}"
+readonly USER_AGENT="${MC_INSTALLER_USER_AGENT:-minecraft-server-auto-installer/${SCRIPT_VERSION} (https://github.com/vassi5552/minecraft-server-auto-installer)}"
 readonly MANIFEST_URL="https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 readonly PAPER_API="https://fill.papermc.io/v3/projects"
 readonly PURPUR_API="https://api.purpurmc.org/v2/purpur"
