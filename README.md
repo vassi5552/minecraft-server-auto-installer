@@ -225,7 +225,7 @@ This variable represents an explicit acceptance by the operator, not automatic a
 
 ## Сreators
 - Ivan Trojan (vassi5552).
-- This is Fedos (SolevayaLomkaKazhiyDen).
+- This is Fedos (SolevayaLomkaKazhdiyDen).
 
 ## Safety notes
 
