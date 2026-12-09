@@ -200,6 +200,10 @@ MC_EULA_ACCEPT=true ./install.sh \
 
 This variable represents an explicit acceptance by the operator, not automatic acceptance by the installer.
 
+## Сreators
+Ivan Trojan (vassi5552)
+This is Fedos (SolevayaLomkaKazhiyDen)
+
 ## Safety notes
 
 - Review installation options before using `--yes`.
