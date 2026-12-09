@@ -21,8 +21,8 @@ Key advantages
 - **Build selection:** latest, stable (where supported) or manual.
 - **Resource configuration:** configurable RAM allocation and server directory.
 - **Server configuration:** interactive configuration or sensible defaults.
-- **Automatic backups:** backs up existing server files and worlds before overwriting.
-- **Server updates:** updates existing installations with rollback on failure.
+- **Automatic backups:** `--force` creates `.bak.<timestamp>` copies of existing files the installer may overwrite; world archives are created unless `--no-backup` is used.
+- **Server updates:** updates existing installations with rollback on failure; previous jar files are saved in `backups/update-<timestamp>/`.
 - **Systemd integration:** optionally generates a systemd service unit.
 - **Non-interactive mode:** suitable for automated deployments and scripts.
 - **Logging:** optional output logging with ANSI escape sequences removed.
@@ -44,8 +44,9 @@ Key advantages
 - Bash 4.1 or newer
 - curl
 - jq 1.6 or newer
-- Java Runtime Environment (version depends on the selected Minecraft version)
+- Java Runtime Environment (version depends on the selected Minecraft version; Minecraft 26.x+ requires Java 25). The Fabric installer requires Java 8+, and the Quilt installer requires Java 17+.
 - tar (for backups)
+- Installation folder must not contain spaces or other whitespace.
 
 Linux is the primary target environment. Other Unix-like environments have not necessarily been tested.
 
@@ -82,7 +83,7 @@ Follow the interactive prompts to select your server software, Minecraft version
 
 ### Non-interactive installation
 
-Install the latest Paper build for Minecraft 1.21.4 with 8 GB of RAM:
+Install the latest Paper build for Minecraft 1.21.4 with 8 GB of RAM. Use `--non-interactive` to disable menus and prompts; `--yes` alone only answers confirmation prompts, so selection menus are still shown:
 
 ```bash
 ./install.sh \
@@ -90,10 +91,11 @@ Install the latest Paper build for Minecraft 1.21.4 with 8 GB of RAM:
   --mc 1.21.4 \
   --ram 8G \
   --dir minecraft \
+  --non-interactive \
   --yes
 ```
 
-For automated installations, use `--non-interactive` and provide all required selections.
+Provide all required selections through flags, configuration files or environment variables. `--mode manual` requires interactive input and cannot be used in non-interactive mode.
 
 ### Dry run
 
@@ -105,11 +107,15 @@ Preview an installation without downloading or writing server files:
 
 ### Update an existing server
 
+`--update` requires `--dir`, `--core` and `--mc`. You can provide `--core` and `--mc` as options or select them through the interactive prompts. For non-interactive updates, provide both options explicitly:
+
 ```bash
-./install.sh --update --dir minecraft
+./install.sh --update --dir minecraft --core paper --mc 1.21.4 --non-interactive --yes
 ```
 
-World backups are enabled by default.
+World backups are enabled by default. Previous jar files are kept in `minecraft/backups/update-<timestamp>/` for rollback.
+
+When `--force` is used on an existing installation, files the installer may overwrite also receive `.bak.<timestamp>` copies in the server directory. `--no-backup` disables only the world archive (which also includes `server.properties`); it does not disable these `.bak` files or the update rollback copies.
 
 ### Create a backup
 
@@ -153,17 +159,17 @@ The installer generates a service unit inside the server directory. Installing a
 |---|---|
 | `--core CORE` | Select server software |
 | `--mc VERSION` | Select Minecraft version |
-| `--mode MODE` | Select latest, stable or manual build |
-| `--ram SIZE` | Set memory allocation |
-| `--dir PATH` | Set installation directory |
-| `--yes`, `-y` | Automatically confirm applicable prompts |
+| `--mode MODE` | Select latest (default), stable or manual build; manual requires interactive input |
+| `--ram SIZE` | Set memory allocation (default: `4G`) |
+| `--dir PATH` | Set installation directory (default: `server-<core>-<mc>`; must not contain spaces) |
+| `--yes`, `-y` | Automatically answer yes to confirmation prompts; menus are still shown |
 | `--allow-root` | Explicitly allow running as root |
-| `--non-interactive` | Disable interactive prompts |
+| `--non-interactive` | Disable prompts; provide all required selections via flags/config/environment |
 | `--systemd` | Generate a systemd service |
 | `--dry-run` | Preview operations without downloading or writing |
 | `--force` | Allow installation into an existing directory |
-| `--no-backup` | Disable automatic world backups |
-| `--config FILE` | Load a configuration file |
+| `--no-backup` | Disable world archives only; does not disable `.bak.<timestamp>` files or update rollback copies |
+| `--config FILE` | Load a configuration file; may be repeated (loaded in order, with CLI options taking precedence) |
 | `--log FILE` | Write output to a log file |
 | `--update` | Update an existing installation |
 | `--backup` | Create a world backup |
@@ -177,7 +183,15 @@ Run `./install.sh --help` for the complete usage information.
 
 ## Configuration
 
-The installer supports configuration through environment variables and trusted Bash configuration files.
+The installer supports configuration through environment variables and trusted Bash configuration files. `--config` may be repeated; files are loaded in order, and command-line options override their values.
+
+Key environment variables:
+
+- `NO_COLOR` — disable colored output.
+- `MC_INSTALLER_USER_AGENT` — set a custom API User-Agent.
+- `CONFIG_FILE` — load a configuration file before any `--config` files.
+- `MC_VERSION`, `CORE`, `MODE`, `RAM`, `SERVER_DIR` — set the corresponding server selections.
+- `MC_EULA_ACCEPT=true` — explicitly accept the Minecraft EULA in automated runs.
 
 Example `server.conf`:
 
