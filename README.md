@@ -1,4 +1,4 @@
-# minecraft-server-install
+# minecraft-server-auto-installer
 
 A Bash-based installer for Minecraft dedicated servers. Supports Paper, Purpur, Folia, Vanilla, Fabric and Quilt.
 
