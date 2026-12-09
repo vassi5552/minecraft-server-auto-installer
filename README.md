@@ -1,9 +1,18 @@
 # minecraft-server-auto-installer
 
-A Bash-based installer for Minecraft dedicated servers. Supports Paper, Purpur, Folia, Vanilla, Fabric and Quilt.
+A Bash-based installer for Minecraft dedicated servers supporting Paper, Purpur, Folia, Vanilla, Fabric, and Quilt. It offers a clean interactive terminal UI for guided setup and a fully non-interactive CLI/config mode for automation. The installer handles version and build selection, downloads with progress and checksum verification, EULA and server.properties setup, start script and systemd unit generation, world backups, safe in-place updates with rollback, and dry-run/logging support.
 
-Designed to simplify server installation, configuration, updates and backups through an interactive terminal interface or command-line options.
+Key advantages
 
+    Guided or automated: interactive menus for user, flags/env/config for scripts and CI.
+
+    Safer by design: checksum verification, atomic downloads, update rollback, backups, and root-run guard.
+
+    Practical output: ready-to-use start.sh, optional systemd unit, and sensible server configuration.
+
+    Terminal-friendly: spinner/progress UI on /dev/tty, clean logs and pipes, NO_COLOR and ASCII fallbacks.
+
+    Lightweight: pure Bash 4.1+, with only the expected external tools such as curl, jq, java, and tar.
 ## Features
 
 - **Multiple server types:** Paper, Purpur, Folia, Vanilla, Fabric and Quilt.
