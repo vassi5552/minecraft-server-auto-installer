@@ -45,8 +45,8 @@ Linux is the primary target environment. Other Unix-like environments have not n
 Clone the repository:
 
 ```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
-cd REPOSITORY
+git clone https://github.com/vassi5552/minecraft-server-auto-installer
+cd minecraft-server-auto-installer
 ```
 
 Make the script executable:
