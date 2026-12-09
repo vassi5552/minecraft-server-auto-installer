@@ -27,7 +27,7 @@ fi
 # CONSTANTS
 # =========================================================
 
-readonly SCRIPT_VERSION="2.1.0"
+readonly SCRIPT_VERSION="1.0.0"
 readonly SCRIPT_NAME="${0##*/}"
 readonly UI_WIDTH=56
 
